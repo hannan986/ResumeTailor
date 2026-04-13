@@ -5,3 +5,4 @@ server/data/resumes.json
 dist/
 .DS_Store
 *.log
+.claude/
