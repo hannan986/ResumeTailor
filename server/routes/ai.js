@@ -4,7 +4,7 @@ const multer = require('multer');
 const pdfParse = require('pdf-parse');
 const mammoth = require('mammoth');
 const auth = require('../middleware/auth');
-const db = require('../db');
+const { db } = require('../db');
 
 const router = express.Router();
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
@@ -114,7 +114,7 @@ Return ONLY valid JSON, no explanation.`;
       if (jsonMatch) scoreData = JSON.parse(jsonMatch[0]);
     } catch {}
 
-    const resume = db.create('resumes', {
+    const resume = await db.create('resumes', {
       userId: req.user.id,
       title: jobTitle ? `${jobTitle} at ${company || 'Company'}` : 'Tailored Resume',
       baseResume,

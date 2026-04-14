@@ -4,7 +4,7 @@ import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { API } from '../context/AuthContext';
 import toast from 'react-hot-toast';
-import { FileText, Plus, Trash2, Eye, Wand2, LogOut, BarChart2, Clock } from 'lucide-react';
+import { FileText, Plus, Trash2, Eye, Wand2, LogOut, BarChart2, Clock, Briefcase } from 'lucide-react';
 
 export default function Dashboard() {
   const [resumes, setResumes] = useState([]);
@@ -50,6 +50,9 @@ export default function Dashboard() {
           </Link>
           <Link to="/tailor" style={styles.navItem}>
             <Wand2 size={18} /> Tailor Resume
+          </Link>
+          <Link to="/jobs" style={styles.navItem}>
+            <Briefcase size={18} /> Job Board
           </Link>
         </nav>
         <div style={styles.sidebarBottom}>

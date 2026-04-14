@@ -6,6 +6,7 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import TailorResume from './pages/TailorResume';
 import ResumeDetail from './pages/ResumeDetail';
+import Jobs from './pages/Jobs';
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/tailor" element={<ProtectedRoute><TailorResume /></ProtectedRoute>} />
           <Route path="/resume/:id" element={<ProtectedRoute><ResumeDetail /></ProtectedRoute>} />
+          <Route path="/jobs" element={<ProtectedRoute><Jobs /></ProtectedRoute>} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

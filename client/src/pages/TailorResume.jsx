@@ -11,7 +11,22 @@ export default function TailorResume() {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [form, setForm] = useState({ baseResume: '', jobDescription: '', jobTitle: '', company: '' });
+
+  // Read pre-filled job from Jobs page
+  const getPrefill = () => {
+    try {
+      const stored = sessionStorage.getItem('prefillJob');
+      if (stored) { sessionStorage.removeItem('prefillJob'); return JSON.parse(stored); }
+    } catch {}
+    return {};
+  };
+  const prefill = getPrefill();
+  const [form, setForm] = useState({
+    baseResume: '',
+    jobDescription: prefill.jobDescription || '',
+    jobTitle: prefill.jobTitle || '',
+    company: prefill.company || '',
+  });
   const [result, setResult] = useState(null);
   const fileInputRef = useRef();
   const { user } = useAuth();

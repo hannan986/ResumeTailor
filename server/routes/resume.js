@@ -1,24 +1,22 @@
 const express = require('express');
 const auth = require('../middleware/auth');
-const db = require('../db');
+const { db } = require('../db');
 
 const router = express.Router();
 
-// Get all resumes for user
-router.get('/', auth, (req, res) => {
+router.get('/', auth, async (req, res) => {
   try {
-    const resumes = db.findWhere('resumes', { userId: req.user.id })
-      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    const resumes = await db.findWhere('resumes', { userId: req.user.id });
+    resumes.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     res.json(resumes);
   } catch (err) {
     res.status(500).json({ message: 'Server error' });
   }
 });
 
-// Get single resume
-router.get('/:id', auth, (req, res) => {
+router.get('/:id', auth, async (req, res) => {
   try {
-    const resume = db.findById('resumes', req.params.id);
+    const resume = await db.findById('resumes', req.params.id);
     if (!resume || resume.userId !== req.user.id)
       return res.status(404).json({ message: 'Resume not found' });
     res.json(resume);
@@ -27,28 +25,24 @@ router.get('/:id', auth, (req, res) => {
   }
 });
 
-// Update resume
-router.put('/:id', auth, (req, res) => {
+router.put('/:id', auth, async (req, res) => {
   try {
-    const existing = db.findById('resumes', req.params.id);
+    const existing = await db.findById('resumes', req.params.id);
     if (!existing || existing.userId !== req.user.id)
       return res.status(404).json({ message: 'Resume not found' });
-
-    const updated = db.update('resumes', req.params.id, req.body);
+    const updated = await db.update('resumes', req.params.id, req.body);
     res.json(updated);
   } catch (err) {
     res.status(500).json({ message: 'Server error' });
   }
 });
 
-// Delete resume
-router.delete('/:id', auth, (req, res) => {
+router.delete('/:id', auth, async (req, res) => {
   try {
-    const existing = db.findById('resumes', req.params.id);
+    const existing = await db.findById('resumes', req.params.id);
     if (!existing || existing.userId !== req.user.id)
       return res.status(404).json({ message: 'Resume not found' });
-
-    db.remove('resumes', req.params.id);
+    await db.remove('resumes', req.params.id);
     res.json({ message: 'Resume deleted' });
   } catch (err) {
     res.status(500).json({ message: 'Server error' });
